@@ -40,6 +40,43 @@ Buat database dengan nama yang dikehendaki misalnya academic.
 
 ### 3.2 ACTIVATE DEVELOPER MODE
 Login ke database yang baru dibuat, activate Developer Mode melalui menu Settings agar muncul semua fitur teknikal Odoo
+![image](https://user-images.githubusercontent.com/114045608/191472950-576da714-db6f-4aed-a548-328852d09937.png)
+
+### 3.3 START SERVER DAN UPDATE MODULE Selama
+Selama development kita akan menjalankan odoo server secara manual melalui terminal Linux atau command prompt Windows.
+Disini kita perlu tentukan file konfigurasi yang akan digunakan melalui argument -c, supaya kita bisa atur konfigurasi waktu development lebih flexible dan cepat.
+
+`./odoo-server -c odoo-server.conf`
+
+## 4 STRUKTUR ADDONS
+### 4.1 STRUKTUR FILE
+Addons odoo tersimpan dalam satu folder yang berada di folder addons server odoo.
+Addons terdiri dari komponen-komponen :
+**Business Object:** berupa class Python yang merupakan turunan dari models.Model, class bawaan odoo/OpenObject.
+**Data:** bisa berupa file XML atau CSV yang berisi meta-data (view dan workflow), konfigurasi parameter module, atau data demo.
+**Wizard:** kotak dialog yang berguna untuk memudahkan user dalam menginput data.
+**Report:** bisa berupa QWEB template, yaitu untuk menampilan report dari semua data untuk ditampilkan dalam HTML atau PDF.
+Setiap
+
+Setiap addons modul harus punya file `__manifest__.py` dan `__init__.py`. kalo nggak, folder tersebut nggak dianggap sebagai modul oleh odoo.
+
+### 4.1.1 FILE __MANIFEST__.PY
+Adalah tempat untuk kita mendefinisikan segala informasi tentang modul addons, seperti nama, keterangan, daftar modul odoo lain yang harus ada, referensi ke file XML atau CSV yang diperlukan oleh module. Data itu dituliskan dalam satu dictionary Python
+
+### 4.1.2 FILE __INIT__.PY
+Adalah file Python module descriptor berisi semua file Python yang diperlukan dan termasuk dalam satu paket addon module.
+
+### 4.2 PENEMPATAN FOLDER
+By default, modul addon harus ditempatkan dibawah folder addons di struktur directory odoo, misalnya kalo odoo kita diinstall di folder ../odoo 15/
+`odoo-15/odoo/addons`
+Tapi sebetulnya addons yang kita buat boleh aja disimpan di sembarang folder asalkan folder itu di-set sebagai folder addons yang perlu dicari oleh odoo saat di jalankan.
+Caranya adalah dengan nambahin addons_path pada file konfigurasi odoo, yaitu `odoo.conf.`
+`addons_path = odoo\addons\,D:\addons\`
+
+Artinya kita minta odoo untuk nyari addons di folder bawaannya yaitu odoo\addons dan juga folder kita yaitu D:\addons
+
+## 5 MEMBUAT ADDONS ACADEMIC
+Kita asumsikan bikin folder addonsnya di lokasi addons standard odoo, yaitu odoo\addons.
 
 
 
