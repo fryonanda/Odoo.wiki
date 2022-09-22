@@ -82,12 +82,12 @@ Bikin file dengan nama `__openerp__.py`
 Isinya seperti ini:
 
 `{`
-
  `"name": "Sistem Informasi Akademik",`
  `"version": "1.0.0",`
  `"depends": [`
  `"base",`
  `],`
+
     `"author": "Harfebi@pnp.ac.id",`
     `"category": "Education",`
     `'website': 'http://www.pnp.ac.id',`
@@ -97,7 +97,6 @@ Isinya seperti ini:
     `"application": True,`
     `"data": [`
      `],`
-
 `}`
 
 Bagian manifest yang tersedia adalah:
