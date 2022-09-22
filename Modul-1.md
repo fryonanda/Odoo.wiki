@@ -80,49 +80,24 @@ Bikin new folder dibawah situ, kasi nama `academic`
 ### 5.2 BIKIN FILE __OPENERP__.PY
 Bikin file dengan nama `__openerp__.py`
 Isinya seperti ini:
-
-`{`
-
-  `"name": "Sistem Informasi Akademik",`
-  `"version": "1.0.0",`
-  `"depends": [`
-  `"base",`
-  `],`
-
-  `"author": "Harfebi@pnp.ac.id",`
-  `"category": "Education",`
-  `'website': 'http://www.pnp.ac.id',`
-  `"description": """Latihan Membuat Addons""",`
-  `"installable": True,`
-  `"auto_install": False,`
-  `"application": True,`
-  `"data": [`
-  `],`
-
-`}`
+![image](https://user-images.githubusercontent.com/114045608/191676649-2e9abde2-fc28-432c-854d-50657d1e99af.png)
 
 Bagian manifest yang tersedia adalah:
 
-name (str, required)
+**name (str, required)**
 nama modul yang dapat dibaca.
 Contoh : "name : "Sistem Akademik",
-
-version (str)
+**version (str)**
 versi modul ini, harus mengikuti aturan versi semantik
 Contoh : "version : "1.0.0",
-
-description (str)
+**description (str)**
 deskripsi tambahan untuk modul, di reStructuredText
-
-author (str)
+**author (str)**
 nama penulis modul
-
-website (str)
+**website (str)**
 URL situs web untuk penulis modul
-
-license (str, defaults: LGPL-3)
+**license (str, defaults: LGPL-3)**
 lisensi distribusi untuk modul. Nilai yang mungkin:
-
 GPL-2
 GPL-2 atau versi yang lebih baru
 GPL-3
@@ -133,55 +108,42 @@ Lisensi lain yang disetujui OSI
 OEEL-1 (Odoo Enterprise Edition License v1.0)
 OPL-1 (Odoo Proprietary License v1.0)
 Other proprietary
-
-category (str, default: Uncategorized)
+**category (str, default: Uncategorized)**
 Meskipun disarankan menggunakan kategori yang ada, bidangnya berbentuk bebas dan kategori yang tidak dikenal dibuat saat itu juga. Hirarki kategori dapat dibuat menggunakan pemisah / mis. Foo / Bar akan membuat kategori Foo, kategori Bar sebagai kategori anak dari Foo, dan akan mengatur Bar sebagai kategori modul.
-
-depends (list(str))
+**depends (list(str))**
 Modul Odoo yang harus dimuat sebelum modul ini, baik karena modul ini menggunakan fitur yang mereka buat atau karena mengubah sumber daya yang mereka tentukan.
 Ketika sebuah modul diinstal, semua dependensinya diinstal sebelumnya. Demikian juga dependensi dimuat sebelum modul dimuat.
-
-Catatan
-"Base" modul selalu dipasang di instance Odoo apa pun. Tetapi Anda masih perlu menentukannya sebagai ketergantungan untuk memastikan modul Anda diperbarui ketika "base" diperbarui.
-
-data (list(str))
+**Catatan**
+_"Base" modul selalu dipasang di instance Odoo apa pun. Tetapi Anda masih perlu menentukannya sebagai ketergantungan untuk memastikan modul Anda diperbarui ketika "base" diperbarui._
+**data (list(str))**
 Daftar file data yang harus selalu diinstal atau diperbarui dengan modul. Daftar jalur dari direktori root modul
-
-demo (list(str))
+**demo (list(str))**
 Daftar file data yang hanya diinstal atau diperbarui dalam mode demonstrasi
-
-auto_install (bool or list(str), default: False)
+**auto_install (bool or list(str), default: False)**
 Jika `True`, modul ini secara otomatis akan diinstal jika semua dependensinya diinstal.
 Ini umumnya digunakan untuk "link modules" yang mengimplementasikan integrasi sinergis antara dua modul independen.
 Misalnya `sale_crm` bergantung pada `sale` dan `crm` dan disetel ke auto_install. Saat penjualan dan CRM dipasang, secara otomatis menambahkan campaigns tracking CRM ke pesanan penjualan tanpa penjualan atau CRM saling mengetahui satu sama lain.
 Jika itu adalah daftar, itu harus berisi subset dari dependensi. Modul ini akan diinstal secara otomatis segera setelah semua dependensi dalam subset diinstal. Dependensi yang tersisa akan diinstal secara otomatis juga. Jika daftar kosong, modul ini akan selalu diinstal secara otomatis terlepas dari dependensinya dan ini juga akan diinstal.
-
-external_dependencies (dict(key=list(str)))
+**external_dependencies (dict(key=list(str)))**
 Kamus yang berisi python dan/atau dependensi biner.
 Untuk dependensi python, kunci python harus ditentukan untuk kamus ini dan daftar modul python yang akan diimpor harus ditetapkan ke kamus ini.
 Untuk dependensi biner, kunci bin harus ditentukan untuk kamus ini dan daftar nama biner yang dapat dieksekusi harus diberikan padanya.
 Modul tidak akan diinstal jika modul python tidak diinstal di mesin host atau executable biner tidak ditemukan dalam variabel lingkungan PATH mesin host.
-
-application (bool, default: False)
+**application (bool, default: False)**
 Apakah modul harus dianggap sebagai aplikasi yang lengkap (True) atau hanya modul teknis (False) yang menyediakan beberapa fungsionalitas tambahan untuk modul aplikasi yang ada.
-
-assets (dict)
+**assets (dict)**
 Definisi tentang bagaimana semua file statis dimuat dalam berbagai kumpulan asset. Lihat halaman aset untuk detail selengkapnya tentang cara mendeskripsikan bundel.
-
-installable (bool default: True)
+**installable (bool default: True)**
 Apakah pengguna harus dapat menginstal modul dari UI Web atau tidak.
-
-maintainer (str)
+**maintainer (str)**
 Orang atau badan yang bertanggung jawab atas pemeliharaan modul ini, secara default diasumsikan bahwa penulis adalah pengelola.
-
-{pre_init, post_init, uninstall}_hook (str)
+**{pre_init, post_init, uninstall}_hook (str)**
 Kait untuk pemasangan/pencopotan pemasangan modul, nilainya harus berupa string yang mewakili nama fungsi yang ditentukan di dalam modul `__init__.py`.
-pre_init_hook mengambil kursor sebagai satu-satunya argumen, fungsi ini dijalankan sebelum instalasi modul.
-post_init_hook mengambil kursor dan registri sebagai argumennya, fungsi ini dijalankan tepat setelah instalasi modul.
-uninstall_hook mengambil kursor dan registri sebagai argumennya, fungsi ini dijalankan setelah penghapusan instalasi modul.
+`pre_init_hook` mengambil kursor sebagai satu-satunya argumen, fungsi ini dijalankan sebelum instalasi modul.
+`post_init_hook` mengambil kursor dan registri sebagai argumennya, fungsi ini dijalankan tepat setelah instalasi modul.
+`uninstall_hook` mengambil kursor dan registri sebagai argumennya, fungsi ini dijalankan setelah penghapusan instalasi modul.
 Kait ini hanya boleh digunakan saat penyiapan/pembersihan yang diperlukan untuk modul ini sangat sulit atau tidak mungkin dilakukan melalui api.
-
-active (bool)
+**active (bool)**
 Tidak digunakan lagi. Digantikan oleh auto_install.
 
 
