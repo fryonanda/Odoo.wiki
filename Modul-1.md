@@ -87,6 +87,7 @@ Isinya seperti ini:
     `"depends": [`
         `"base",`
     `],`
+
     `"author": "Harfebi@pnp.ac.id", `
     `"category": "Education", `
     `'website': 'http://www.pnp.ac.id',`
