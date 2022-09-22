@@ -164,6 +164,20 @@ Kait ini hanya boleh digunakan saat penyiapan/pembersihan yang diperlukan untuk 
 **active (bool)**
 Tidak digunakan lagi. Digantikan oleh auto_install.
 
+5.3 Membuat FILE __INIT__.PY
+Isinya sekarang masih kosong, karena kita belum punya file Python yang mau diimport, yang penting ada dulu filenya.
+Struktur folder addons kita harus seperti ini
+![image](https://user-images.githubusercontent.com/114045608/191677960-c9c0f338-9085-444c-a7dd-0af237ce75ff.png)
+
+Supaya odoo kenal modul yang baru kita bikin diatas, harus klik menu **Settings > Apps > Update Apps List**
+
+![image](https://user-images.githubusercontent.com/114045608/191678195-e52ea338-afde-4ca9-a70e-465b84a23e1f.png)
+
+Kalau proses pencarian modul baru udah selesai, maka modul yang baru kita buat akan terdaftar waktu kita klik menu **Settings > Apps > Apps**. Cari nama module yaitu `Sistem Informasi Akademik`, hilangkan filter **Installed** jika perlu.
+![image](https://user-images.githubusercontent.com/114045608/191681577-84666d53-9805-4b8c-b670-26e785a67a2d.png)
+
+
+
 
 
 
