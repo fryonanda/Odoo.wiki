@@ -88,6 +88,7 @@ Isinya seperti ini:
   `"depends": [`
   `"base",`
   `],`
+
   `"author": "Harfebi@pnp.ac.id",`
   `"category": "Education",`
   `'website': 'http://www.pnp.ac.id',`
@@ -97,6 +98,7 @@ Isinya seperti ini:
   `"application": True,`
   `"data": [`
   `],`
+
 `}`
 
 Bagian manifest yang tersedia adalah:
