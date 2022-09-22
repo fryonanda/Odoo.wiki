@@ -84,19 +84,31 @@ Isinya seperti ini:
 `{`
 
   `"name": "Sistem Informasi Akademik",`
+
   `"version": "1.0.0",`
+
   `"depends": [`
+
   `"base",`
+
   `],`
 
   `"author": "Harfebi@pnp.ac.id",`
+
   `"category": "Education",`
+
   `'website': 'http://www.pnp.ac.id',`
+
   `"description": """Latihan Membuat Addons""",`
+
   `"installable": True,`
+
   `"auto_install": False,`
+
   `"application": True,`
+
   `"data": [`
+
   `],`
 
 `}`
