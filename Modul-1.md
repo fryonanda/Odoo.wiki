@@ -81,7 +81,7 @@ Bikin new folder dibawah situ, kasi nama `academic`
 Bikin file dengan nama `__openerp__.py`
 Isinya seperti ini:
 
-{
+`{`
  "name": "Sistem Informasi Akademik",
  "version": "1.0.0",
  "depends": [
@@ -96,7 +96,7 @@ Isinya seperti ini:
     "application": True,
     "data": [
      ],
-}
+`}`
 
 Bagian manifest yang tersedia adalah:
 
