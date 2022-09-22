@@ -97,6 +97,7 @@ Isinya seperti ini:
     `"application": True,`
     `"data": [`
      `],`
+
 `}`
 
 Bagian manifest yang tersedia adalah:
