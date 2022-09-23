@@ -38,7 +38,7 @@ Buat database dengan nama yang dikehendaki misalnya academic.
 Login ke database yang baru dibuat, activate Developer Mode melalui menu Settings agar muncul semua fitur teknikal Odoo
 ![image](https://user-images.githubusercontent.com/114045608/191472950-576da714-db6f-4aed-a548-328852d09937.png)
 
-### 3.3 START SERVER DAN UPDATE MODULE Selama
+### 3.3 START SERVER DAN UPDATE MODULE
 Selama development kita akan menjalankan odoo server secara manual melalui terminal Linux atau command prompt Windows.
 Disini kita perlu tentukan file konfigurasi yang akan digunakan melalui argument -c, supaya kita bisa atur konfigurasi waktu development lebih flexible dan cepat.
 
@@ -176,8 +176,27 @@ Supaya odoo kenal modul yang baru kita bikin diatas, harus klik menu **Settings 
 Kalau proses pencarian modul baru udah selesai, maka modul yang baru kita buat akan terdaftar waktu kita klik menu **Settings > Apps > Apps**. Cari nama module yaitu `Sistem Informasi Akademik`, hilangkan filter **Installed** jika perlu.
 ![image](https://user-images.githubusercontent.com/114045608/191681577-84666d53-9805-4b8c-b670-26e785a67a2d.png)
 
+### 5.4 RELOAD ODOO
+Selama development addons kita perlu restart odoo supaya dia ngeload ulang perubahan pada modul yang baru dilakukan. Sebetulnya ada fasilitas Upgrade module di odoo tapi nggak bisa dilakukan sepenuhnya untuk update modul.
+_Jika ada perubahan di file PY maka perlu restart Odoo. _
+_Jika hanya perubahan di file XML, cukup klik Upgrade module._
 
+### 5.4.1 LINUX
+Di linux gunakan command ini di dalam folder instalasi odoo untuk meng-update modul kita.
+`./odoo-server -c odoo-server.conf --update=academic`
 
+Pastikan juga kalo odoo udah diinstall secara service, servicenya dimatikan dulu supaya nggak bentrok.
 
+### 5.4.2 WINDOWS
+Development addon module lebih baik dilakukan di Linux, tapi memang bisa juga di Windows.
+Untuk meng-update addon module, gunakan juga command -- update melalui Command Prompt seperti di Linux…
 
+`cd C:\program files\odoo\server\odoo odoo-server.exe -c odoo-server.conf --update academic`
+
+Untuk di Windows, pastikan odoo di Windows Service sudah di stop, karena kalo nggak distop bisa menyebabkan dua service odoo jalan, yaitu yang di service dan yang di jalankan manual dari Command Prompt untuk development.
+
+## 6 BIKIN MENU DAN ACTIONWINDOW
+Langkah pertama setelah membuat folder addons academic dan file __manifest__.py dan __init__.py adalah membuat menu aplikasi dan halaman yang muncul ketika menu itu diklik.
+
+### 6.1 BIKIN MENU
 
