@@ -238,3 +238,54 @@ Contohnya, waktu kita insert record ke object action window (nama lengkapnya `ir
 
 Oh iya, di odoo istilah **object mewakili model class**, dan setiap model class langsung berhubungan dengan suatu table di database. Jadi misalnya kita buat object `Course` pada module addons academic, maka di database otomatis ter-create table dengan nama `academic_course`. Field-fieldnya menyesuaikan dengan model class yang kita buat nanti di Python.
 
+### 6.3 UPDATE __MANIFEST__.PY
+Setiap kali nambah suatu file XML, kita perlu cantumin file itu pada file `__manifest__.py` supaya waktu modul diinstall, file XML itu ikut diproses.
+Taronya di key `data`, yang berupa list dari file-file XML yang mau disertakan, dipisahkan pake tanda koma kalo udah lebih dari satu file.
+Seperti ini caranya…
+![image](https://user-images.githubusercontent.com/114045608/191911349-75881a4a-ab83-40b3-a775-75d146d5e8bb.png)
+
+Pada step ini modul belum bisa di update karena kita belum buat file class model yang dipanggil sebagai sumber data di action window di atas.
+Lanjut ke bagian model class dulu setelah ini.
+
+## 7 CLASS COURSE
+Udah di bahas sebelumnya, action window perlu informasi dari mana sumber data waktu dia dipanggil oleh menu. Ini ditentukan di field `res_model`. Isinya adalah nama model class Python. Format penamaan class ini kita seragamnkan saja dengan `nama_addons.nama_class`, walaupun sebetulnya boleh bebas tapi untuk menghindari kebingunan ke depannya.
+Nama addons adalah sama dengan nama folder addon module yang udah kita buat sebelumnya, yaitu academic.
+
+7.1 MEMBUAT CLASS COURSE
+Pertama-tama buat file baru dibawah folder addon academic. Kasi nama yang mewakili object yang ada di dalamnya, yaitu `course.py.`
+Isi file ini adalah deklarasi `class course` dan semua atribut dan method yang ada pada class tersebut. Sesuai ERD dan spesifikasi table, berikut ini syntax deklarasi `class course` pada file `course.py`.
+![image](https://user-images.githubusercontent.com/114045608/191912017-96e8a244-777b-4518-b8dc-b1417ff4210d.png)
+
+Disini, `class course` buatan kita merupakan turunan dari class `models.Model` (bawaan odoo/OpenObject). Otomatis dia bakalan udah punya sifat (method dan properties) sama seperti induknya. Contohnya langsung connect ke table a`cademic_course`, bisa cari data, insert, update, delete, dan sebagainya.
+
+Setiap class harus diset property `_name` dan `_columns` nya.
+Property `_name` gunanya sebagai referensi bagi semua modul addons yang ada di odoo. Jadi kalo ada class atau XML lain yang perlu akses ke class ini, dia harus panggil dengan panggilan `academic.course`
+Seperti yang udah dilakukan oleh action view `action_course_list` sebelumnya dimana dia perlu field `res_model`, dan disana kita isikan dengan nama class course, yaitu `academic.course`.
+
+Property `_columns` gunanya untuk definisiin kolom class ini. Property ini bentuknya `Pythod dictionary`, dimana ada key `(nama kolom)` dan `value (jenis dan atribut kolom)`. Disini kita definisiin kolom `name, description, dan responsible_id`.
+
+Untuk mudahnya, ibaratkan aja class Python ini langsung sebagai table database, karena nantinya setiap class pasti ada korelasinya dengan sebuah table di database, yang akan dibuat otomatis oleh odoo waktu kita install module addon ini.
+
+Sesuai ERD, kolom name bertype `char` dengan panjang maximal 100, nggak boleh kosong alias `required=True`, dengan label di semua tampilan adalah `Name`.
+Lalu ada kolom `description`, bertype `text` (lebih dari satu baris) dengan label di tampilan adalah `Description.`
+
+Lalu ada kolom `responsible_id`. Ini typenya khusus yaitu many2one ke object lainnya yaitu `res.users`, label di tampilan adalah `Responsible`. Artiya, kolom ini punya relasi ke table lain, yaitu `res.users` (yaitu user yang bisa login di odoo) dan sifatnya many2one, artinya banyak course bisa dimiliki oleh satu user, alias satu user bisa punya banyak course. Ini sesuai dengan spesifikasi dan ERD aplikasi kita.
+
+**Konvensi:** semua kolom berjenis relasi many2one kita buat dengan akhiran `_id`, supaya memudahkan kita dalam mengidentifikasi type kolom ini nantinya.
+Kalo udah siap, panggil file `course.py` dari file` __init__.py`, supaya class kita diimport oleh odoo waktu dijalankan. Caranya gini
+![image](https://user-images.githubusercontent.com/114045608/191913541-b7a85257-6133-4879-adc3-4dd3e5897acb.png)
+Susunan file pada addons academic kita sejauh ini adalah seperti ini… ada tambahan `menu.xml` dan `course.xml`.
+![image](https://user-images.githubusercontent.com/114045608/191913741-7d518e50-b671-4499-87e8-05bb82786d6d.png)
+
+Mari test tampilan aplikasi kita… Restart odoo-server dan update modul addon academic
+*Install module addons academic. 
+*Cari modul dari **menu Apps > Apps**
+*Klik Install.
+*Lihat hasilnya di web browser… 
+*klik menu Academic di top menu.
+*Muncul list view dari course dimana belum ada data Course dan muncul tulisan help.
+Klik tombol **Create**…
+
+Untuk pada sesi ini silahkan untuk login sebagai superuser.
+![image](https://user-images.githubusercontent.com/114045608/191914532-1df25708-23ba-4bb9-b6d3-edbbca4f764e.png)
+
