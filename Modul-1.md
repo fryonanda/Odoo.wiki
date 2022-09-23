@@ -208,10 +208,10 @@ Bikin file menu.xml didalam folder academic. dengan isi berikut:
 Setiap file XML di odoo berada didalam tag `<odoo>` dan `<data>`. Lalu di setiap `<data>` boleh dimasukkan macam-macam tag yang tujuannya untuk meng-insert data ke table internal dan semua table lain yang ada di odoo.
 Dalam hal ini kita meng-insert tag `<menuitem>` yang gunanya untuk menampilkan menu di odoo
 Tag `<menuitem>` punya banyak attribute, diantaranya..
-Attribute `id `adalah referensi untuk setiap record menuitem yang nantinya bisa dipakai sebagai referensi buat menu yang lain.
-Attribute `name` gunanya untuk nampilin label menu.
-Attribute `action` gunanya untuk nentuin apa nama action window (semacam halaman) yang akan ditampilkan ketika menu ini diklik.
-Attribute `sequence` gunanya untuk nentuin urutan munculnya menu ini diantara menu lain yang setingkat.
-Attribute `parent` gunanya untuk nentuin induk dari menu ini. Isinya adalah attribute `id` dari menu induk tersebut. Contohnya menu Course, Session, dan Attendee induknya Academic. Sementara menu Academic sendiri induknya adalah menu Adacemic yang ada di top menu.
+* Attribute `id `adalah referensi untuk setiap record menuitem yang nantinya bisa dipakai sebagai referensi buat menu yang lain.
+* Attribute `name` gunanya untuk nampilin label menu.
+* Attribute `action` gunanya untuk nentuin apa nama action window (semacam halaman) yang akan ditampilkan ketika menu ini diklik.
+* Attribute `sequence` gunanya untuk nentuin urutan munculnya menu ini diantara menu lain yang setingkat.
+* Attribute `parent` gunanya untuk nentuin induk dari menu ini. Isinya adalah attribute `id` dari menu induk tersebut. Contohnya menu Course, Session, dan Attendee induknya Academic. Sementara menu Academic sendiri induknya adalah menu Adacemic yang ada di top menu.
 Jadi sesuai rancangan dan XML yang baru dibuat, kira-kira gini nih mapping nya…
 ![image](https://user-images.githubusercontent.com/114045608/191907772-0effe670-52cd-4d57-a4a8-d55026b0e7f0.png)
