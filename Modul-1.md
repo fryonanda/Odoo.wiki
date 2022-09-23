@@ -215,3 +215,26 @@ Tag `<menuitem>` punya banyak attribute, diantaranya..
 * Attribute `parent` gunanya untuk nentuin induk dari menu ini. Isinya adalah attribute `id` dari menu induk tersebut. Contohnya menu Course, Session, dan Attendee induknya Academic. Sementara menu Academic sendiri induknya adalah menu Adacemic yang ada di top menu.
 Jadi sesuai rancangan dan XML yang baru dibuat, kira-kira gini nih mapping nya…
 ![image](https://user-images.githubusercontent.com/114045608/191907772-0effe670-52cd-4d57-a4a8-d55026b0e7f0.png)
+
+### 6.2 MEMBUAT ACTION WINDOW
+Next, kita perlu buat record action window untuk nangkep klik dari menu. Action window boleh kita ibaratkan kayak halaman web yang muncul waktu suatu link diklik.
+Contohnya di XML tadi, waktu kita klik menu `Course`, action diarahin ke `action_course_list`. Berarti kita perlu bikin action window dengan id `action_course_list`.
+Penentuan id di odoo boleh bebas asal representative dan nggak salah dalam me-referensikan dari elemen lain.
+Saat suatu elemen XML direferensikan oleh elemen lain, syaratnya elemen yang direferensikan tersebut harus udah ada di atas yang me-referensikan.
+Contohnya `action_course_list` di-refer dari menu `Course`, berarti sebelum menu item Course dibuat, harus udah ada dulu action window action_course_list. Artinya harus ditulis di bagian atas sebelum menu item.
+Jadi edit lagi `menu.xml`, tambahi action window untuk masing- masing menu…
+Ini action window untuk Course List…
+![image](https://user-images.githubusercontent.com/114045608/191908389-66a80c8f-c790-44ee-957b-b00e9e5da0cb.png)
+Jangan lupa, tambahan action window harus ditulis di atas deklarasi menu item yang udah kita buat sebelumnya.
+Deklarasi action window menggunakan tag `<record>`. Tag ini gunanya untuk menginsert record langsung ke object (table) yang ditulis pada attribute `model`. Attribut lainnya yaitu `id` gunanya sebagai `id` kalau elemen ini mau di-refer oleh elemen XML lain, contohnya di-refer dari menu.
+Waktu memakai elemen tag `<record>` untuk meng-insert record ke suatu object, didalamnya harus ditentukan nilai dari setiap field dari record yang akan diinsert.
+
+Contohnya, waktu kita insert record ke object action window (nama lengkapnya `ir.actions.act_window`), field yang mandatory yang harus disertakan adalah `field name, res_model, dan view_mode`.
+
+`* Field name` adalah nama dari action window yang mau diinsert.
+* `Field res_model` adalah nama model (object/ table) yang dijadikan sumber data di halaman yang akan tampil. Ini adalah deklarasi model Python dan harus kita buat nanti.
+* `Field view_mode` nentuin gimana data itu akan ditampilkan, apakah dalam list (tree) view, form, graph, calendar, dan lainnya… Field ini nantinya menentukan icon-icon apa aja yang muncul di list view Course untuk melihat data dalam list atau form view.
+* `Field help `sih sifatnya nggak mandatory, tapi kalo diisi gunanya untuk munculin informasi ketika belum ada record di table sumber data (res_model).
+
+Oh iya, di odoo istilah **object mewakili model class**, dan setiap model class langsung berhubungan dengan suatu table di database. Jadi misalnya kita buat object `Course` pada module addons academic, maka di database otomatis ter-create table dengan nama `academic_course`. Field-fieldnya menyesuaikan dengan model class yang kita buat nanti di Python.
+
