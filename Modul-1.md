@@ -178,8 +178,8 @@ Kalau proses pencarian modul baru udah selesai, maka modul yang baru kita buat a
 
 ### 5.4 RELOAD ODOO
 Selama development addons kita perlu restart odoo supaya dia ngeload ulang perubahan pada modul yang baru dilakukan. Sebetulnya ada fasilitas Upgrade module di odoo tapi nggak bisa dilakukan sepenuhnya untuk update modul.
-_Jika ada perubahan di file PY maka perlu restart Odoo. _
-_Jika hanya perubahan di file XML, cukup klik Upgrade module._
+`Jika ada perubahan di file PY maka perlu restart Odoo. `
+`Jika hanya perubahan di file XML, cukup klik Upgrade module.`
 
 ### 5.4.1 LINUX
 Di linux gunakan command ini di dalam folder instalasi odoo untuk meng-update modul kita.
@@ -199,4 +199,19 @@ Untuk di Windows, pastikan odoo di Windows Service sudah di stop, karena kalo ng
 Langkah pertama setelah membuat folder addons academic dan file __manifest__.py dan __init__.py adalah membuat menu aplikasi dan halaman yang muncul ketika menu itu diklik.
 
 ### 6.1 BIKIN MENU
+Menu aplikasi yang mau dibuat terdiri dari menu utama dan sub menu. Menu utama ditempatkan di manu bar paling atas odoo, dan kalo di klik muncul sub menu di bawahnya.
+Susunan menu yang hendak kita rancang kira-kira seperti ini…
+![image](https://user-images.githubusercontent.com/114045608/191907032-d4d28887-4bbd-4a2d-96d7-82f36c528e94.png)
+Bikin file menu.xml didalam folder academic. dengan isi berikut:
+![image](https://user-images.githubusercontent.com/114045608/191907236-11daafd2-fa58-49cc-b18d-b5c315ed6517.png)
 
+Setiap file XML di odoo berada didalam tag `<odoo>` dan `<data>`. Lalu di setiap `<data>` boleh dimasukkan macam-macam tag yang tujuannya untuk meng-insert data ke table internal dan semua table lain yang ada di odoo.
+Dalam hal ini kita meng-insert tag `<menuitem>` yang gunanya untuk menampilkan menu di odoo
+Tag `<menuitem>` punya banyak attribute, diantaranya..
+Attribute `id `adalah referensi untuk setiap record menuitem yang nantinya bisa dipakai sebagai referensi buat menu yang lain.
+Attribute `name` gunanya untuk nampilin label menu.
+Attribute `action` gunanya untuk nentuin apa nama action window (semacam halaman) yang akan ditampilkan ketika menu ini diklik.
+Attribute `sequence` gunanya untuk nentuin urutan munculnya menu ini diantara menu lain yang setingkat.
+Attribute `parent` gunanya untuk nentuin induk dari menu ini. Isinya adalah attribute `id` dari menu induk tersebut. Contohnya menu Course, Session, dan Attendee induknya Academic. Sementara menu Academic sendiri induknya adalah menu Adacemic yang ada di top menu.
+Jadi sesuai rancangan dan XML yang baru dibuat, kira-kira gini nih mapping nya…
+![image](https://user-images.githubusercontent.com/114045608/191907772-0effe670-52cd-4d57-a4a8-d55026b0e7f0.png)
